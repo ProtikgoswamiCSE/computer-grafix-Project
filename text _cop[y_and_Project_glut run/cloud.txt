@@ -1,0 +1,77 @@
+#include <GL/glut.h>
+#include <cmath>
+
+void drawCircle(float cx, float cy, float r) {
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2f(cx, cy);
+
+    for (int i = 0; i <= 100; i++) {
+        float theta = 2.0f * 3.1415926f * float(i) / 100.0f;
+        float x = r * cos(theta);
+        float y = r * sin(theta);
+        glVertex2f(cx + x, cy + y);
+    }
+    glEnd();
+}
+
+void display() {
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Cloud color (slightly bluish-white)
+    glColor3f(0.85f, 0.90f, 0.95f);
+
+    // Main cloud shape (balanced and rounded like picture)
+    drawCircle(0.0f, 0.1f, 0.28f);     // Center large
+    drawCircle(-0.25f, 0.1f, 0.20f);   // Left large
+    drawCircle(0.25f, 0.1f, 0.20f);    // Right large
+    drawCircle(-0.45f, 0.10f, 0.12f);  // Far left small
+    drawCircle(0.45f, 0.10f, 0.12f);   // Far right small
+    drawCircle(0.0f, 0.30f, 0.15f);    // Top small
+    drawCircle(-0.22f, 0.28f, 0.12f);  // Top-left small
+    drawCircle(0.22f, 0.28f, 0.12f);   // Top-right small
+
+
+    // Eyes
+
+    // White outer
+    glColor3f(1.0f, 1.0f, 1.0f);
+    drawCircle(-0.10f, 0.15f, 0.07f);
+    drawCircle(0.10f, 0.15f, 0.07f);
+
+    // Black pupils
+    glColor3f(0.0f, 0.0f, 0.0f);
+    drawCircle(-0.10f, 0.15f, 0.035f);
+    drawCircle(0.10f, 0.15f, 0.035f);
+
+
+    // Smile (lower semicircle)
+
+    glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(0.0f, -0.01f);
+        for (int i = 0; i <= 50; i++) {
+            float theta = 3.1415926f * float(i) / -50.0f;
+            float x = 0.18f * cos(theta);
+            float y = 0.12f * sin(theta);
+            glVertex2f(x, y - 0.02f);
+        }
+    glEnd();
+
+    glFlush();
+}
+
+void init() {
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    gluOrtho2D(-1.0, 1.0, -1.0, 1.0);
+}
+
+int main(int argc, char** argv) {
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(600,600);
+    glutCreateWindow("Cute Cloud");
+
+    init();
+    glutDisplayFunc(display);
+    glutMainLoop();
+    return 0;
+}

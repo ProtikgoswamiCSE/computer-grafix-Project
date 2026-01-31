@@ -1,0 +1,19 @@
+# depslib dependency file v1.0
+1764836819 source:c:\users\proti\onedrive\desktop\8th lab\degine\lab_final\main.cpp
+	<GL/glut.h>
+	<cmath>
+
+1426328128 c:\freeglut-mingw-3.0.0-1.mp\freeglut\include\gl\glut.h
+	"freeglut_std.h"
+
+1426328128 c:\freeglut-mingw-3.0.0-1.mp\freeglut\include\gl\freeglut_std.h
+	<windows.h>
+	<EGL/egl.h>
+	<GLES/gl.h>
+	<GLES2/gl2.h>
+	<OpenGL/gl.h>
+	<OpenGL/glu.h>
+	<GL/gl.h>
+	<GL/glu.h>
+	<stdlib.h>
+
